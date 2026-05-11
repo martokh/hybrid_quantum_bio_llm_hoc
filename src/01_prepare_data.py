@@ -1,5 +1,3 @@
-"""Step 1: Build BioBERT [CLS] embeddings, PCA-reduce, and save train/test arrays."""
-
 import sys
 from collections import Counter
 from pathlib import Path
@@ -45,7 +43,6 @@ def find_text_and_label_columns(dataset):
 
 
 def coerce_labels_to_list(label_value):
-    """HoC labels can be a list, a single int, or a single string. Normalize to list of str."""
     if label_value is None:
         return []
     if isinstance(label_value, (list, tuple, np.ndarray)):

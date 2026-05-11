@@ -1,5 +1,3 @@
-"""Step 3: Rebuild the VQC from saved weights, compute metrics, render figures."""
-
 import json
 import sys
 from pathlib import Path

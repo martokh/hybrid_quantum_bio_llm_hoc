@@ -1,5 +1,3 @@
-"""Step 2: Scale features to [0, pi], build VQC, train with COBYLA, save weights."""
-
 import sys
 from pathlib import Path
 
