@@ -105,13 +105,6 @@ All hyperparameters are centralized in `config.py`:
 
 Test accuracy lies in the range **60 % – 75 %**, which is consistent with reported results in the hybrid quantum-LLM literature for small training sets and four-qubit circuits.
 
-## Design notes
-
-- **BioBERT is frozen.** `param.requires_grad = False` on all parameters and `model.eval()` is set; no gradients are propagated through the language model.
-- **VQC weights are persisted as `.npy`, not pickled.** The VQC object contains a local `parity` function that breaks pickling. We save `vqc.weights` only and reconstruct the network in step 3.
-- **`matplotlib.use("Agg")` is set before importing `pyplot`.** This avoids the Tk backend errors observed on Windows in some environments.
-- **Feature range `[0, pi]`.** Using `[-pi, pi]` causes information loss because of the trigonometric periodicity of the parameterized rotations inside the feature map.
-
 ## Dataset and model attributions
 
 - **HoC**: Baker, S. et al. *Automatic semantic classification of scientific literature according to the hallmarks of cancer.* Bioinformatics, 2016. Hugging Face mirror: [`qanastek/HoC`](https://huggingface.co/datasets/qanastek/HoC).
