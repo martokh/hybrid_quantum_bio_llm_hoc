@@ -70,19 +70,6 @@ python src\01_prepare_data.py
 python src\02_train_quantum.py
 python src\03_evaluate.py
 ```
-
-### Step 1 — Data preparation
-
-Downloads the HoC dataset, identifies the most frequent hallmark label, balances the splits (50 positive + 50 negative for training, 15 + 15 for testing), encodes every abstract through frozen BioBERT, and applies PCA(768 -> 4). Outputs: `data/X_*.npy`, `data/y_*.npy`, `data/target_label.txt`, `results/models/pca.joblib`.
-
-### Step 2 — Quantum training
-
-Loads the prepared arrays, scales them to `[0, pi]`, builds a `ZZFeatureMap + RealAmplitudes` quantum circuit, trains the VQC with COBYLA for 150 iterations, and reports train / test accuracy. Outputs: `results/models/vqc_weights.npy`, `results/models/loss_history.npy`, `results/figures/training_loss.png`, `results/figures/quantum_circuit.png` (or `.txt` if `pylatexenc` is missing).
-
-### Step 3 — Evaluation
-
-Rebuilds the VQC from the saved weights and computes the test-set metrics: accuracy, precision, recall, F1, ROC-AUC. Outputs: `results/metrics.json`, `results/figures/confusion_matrix.png`, `results/figures/metrics_bar.png`, `results/figures/pca_explained_variance.png`.
-
 ## Key hyperparameters
 
 All hyperparameters are centralized in `config.py`:
