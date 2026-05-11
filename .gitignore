@@ -1,0 +1,6 @@
+﻿.venv/
+__pycache__/
+*.pyc
+data/*.npy
+data/target_label.txt
+.ipynb_checkpoints/
